@@ -25,12 +25,9 @@ Before we look into the various parts of `csp-gateway`, lets look at a quick exa
 from csp_gateway import *
 from csp_gateway.server.demo import ExampleGatewayChannels, ExampleModule
 
-# Setting authentication
-settings = GatewaySettings(API_KEY="12345", AUTHENTICATE=False)
-
 # instantiate gateway
 gateway = Gateway(
-    settings=settings,
+    settings=GatewaySettings(),
     modules=[
         ExampleModule(),
         MountPerspectiveTables(),
