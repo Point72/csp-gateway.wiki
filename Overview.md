@@ -70,7 +70,7 @@ Additionally, the connection between nodes is represented as an **`edge`** - the
 In `csp` we call this a `ts` for short - a `ts[int]` is a ticking edge of Python `int`s.
 
 `csp` has a lot of [documentation](https://github.com/Point72/csp/wiki) and [examples](https://github.com/Point72/csp/tree/main/examples) available to learn more.
-For those familiar with `csp`, more details on the relationship between `csp` and `csp-gateway` can be found in [CSP Notes](overview/CSP-Notes).
+For those familiar with `csp`, more details on the relationship between `csp` and `csp-gateway` can be found in [CSP Notes](CSP-Notes).
 
 ## Modules
 
