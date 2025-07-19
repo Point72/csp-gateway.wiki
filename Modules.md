@@ -1,39 +1,39 @@
 ## Table Of Contents
 
-- [Table Of Contents](#table-of-contents)
-- [AddChannelsToGraphOutput](#addchannelstographoutput)
-- [Initialize](#initialize)
-- [LogChannels](#logchannels)
-  - [Configuration](#configuration)
-- [Mirror](#mirror)
-- [MountAPIKeyMiddleware](#mountapikeymiddleware)
-  - [Configuration](#configuration-1)
-  - [Usage](#usage)
-    - [Server](#server)
-    - [API](#api)
-    - [Client](#client)
-- [MountChannelsGraph](#mountchannelsgraph)
-  - [Configuration](#configuration-2)
-- [MountControls](#mountcontrols)
-  - [Configuration](#configuration-3)
-  - [Functionality](#functionality)
-- [MountFieldRestRoutes](#mountfieldrestroutes)
-- [MountOutputsFolder](#mountoutputsfolder)
-  - [Configuration](#configuration-4)
-- [MountPerspectiveTables](#mountperspectivetables)
-  - [Configuration](#configuration-5)
-- [MountRestRoutes](#mountrestroutes)
-  - [Configuration](#configuration-6)
-- [MountWebSocketRoutes](#mountwebsocketroutes)
-  - [Configuration](#configuration-7)
-- [PrintChannels](#printchannels)
-  - [Configuration](#configuration-8)
-- [PublishDatadog](#publishdatadog)
-- [PublishOpsGenie](#publishopsgenie)
-- [PublishSQLA](#publishsqla)
-- [PublishSymphony](#publishsymphony)
-- [ReplayEngineJSON](#replayenginejson)
-- [ReplayEngineKafka](#replayenginekafka)
+*   [Table Of Contents](#table-of-contents)
+*   [AddChannelsToGraphOutput](#addchannelstographoutput)
+*   [Initialize](#initialize)
+*   [LogChannels](#logchannels)
+    *   [Configuration](#configuration)
+*   [Mirror](#mirror)
+*   [MountAPIKeyMiddleware](#mountapikeymiddleware)
+    *   [Configuration](#configuration-1)
+    *   [Usage](#usage)
+        *   [Server](#server)
+        *   [API](#api)
+        *   [Client](#client)
+*   [MountChannelsGraph](#mountchannelsgraph)
+    *   [Configuration](#configuration-2)
+*   [MountControls](#mountcontrols)
+    *   [Configuration](#configuration-3)
+    *   [Functionality](#functionality)
+*   [MountFieldRestRoutes](#mountfieldrestroutes)
+*   [MountOutputsFolder](#mountoutputsfolder)
+    *   [Configuration](#configuration-4)
+*   [MountPerspectiveTables](#mountperspectivetables)
+    *   [Configuration](#configuration-5)
+*   [MountRestRoutes](#mountrestroutes)
+    *   [Configuration](#configuration-6)
+*   [MountWebSocketRoutes](#mountwebsocketroutes)
+    *   [Configuration](#configuration-7)
+*   [PrintChannels](#printchannels)
+    *   [Configuration](#configuration-8)
+*   [PublishDatadog](#publishdatadog)
+*   [PublishOpsGenie](#publishopsgenie)
+*   [PublishSQLA](#publishsqla)
+*   [PublishSymphony](#publishsymphony)
+*   [ReplayEngineJSON](#replayenginejson)
+*   [ReplayEngineKafka](#replayenginekafka)
 
 ## AddChannelsToGraphOutput
 
@@ -61,7 +61,7 @@ log_channels:
   log_name: MyCoolLogger
 ```
 
-> [!TIP]
+> \[!TIP]
 >
 > You can instantiate multiple different instances.
 
@@ -152,9 +152,9 @@ modules:
 
 This adds an additional top-level REST API group `controls`. By default, it contains 3 subroutes:
 
-- `heartbeat`: check if the `csp` graph is still alive and running
-- `stats`: collect some host information including cpu usage, memory usage, csp time, wall time, active threads, username, etc
-- `shutdown`: initiate a shutdown of the running server, used in the [_"Big Red Button"_](UI#Settings)
+*   `heartbeat`: check if the `csp` graph is still alive and running
+*   `stats`: collect some host information including cpu usage, memory usage, csp time, wall time, active threads, username, etc
+*   `shutdown`: initiate a shutdown of the running server, used in the [*"Big Red Button"*](UI#Settings)
 
 ## MountFieldRestRoutes
 
@@ -189,17 +189,17 @@ modules:
 
 Additional configuration is available:
 
-- **limits** (`Dict[str, int] = {}`): configuration of Perspective table limits
-- **indexes** (`Dict[str, str] = {}`): configuration of Perspective table indexes
-- **update_interval** (`timedelta = Field(default=timedelta(seconds=2)`): default perspective table update interval
-- **default_index** (`Optional[str]`): default index on all perspective tables, e.g. `id`
-- **perspective_field** (`str`): Optional field to allow a `perspective.Server` to be mounted on a `GatewayChannels` instance, to allow `GatewayModules` to interact with Perspective independent of this module
+*   **limits** (`Dict[str, int] = {}`): configuration of Perspective table limits
+*   **indexes** (`Dict[str, str] = {}`): configuration of Perspective table indexes
+*   **update\_interval** (`timedelta = Field(default=timedelta(seconds=2)`): default perspective table update interval
+*   **default\_index** (`Optional[str]`): default index on all perspective tables, e.g. `id`
+*   **perspective\_field** (`str`): Optional field to allow a `perspective.Server` to be mounted on a `GatewayChannels` instance, to allow `GatewayModules` to interact with Perspective independent of this module
 
 ## MountRestRoutes
 
 `MountRestRoutes` enables the [REST API](API).
 
-> [!NOTE]
+> \[!NOTE]
 >
 > The REST API is launched when starting the `Gateway` instance with `rest=True`
 
@@ -212,20 +212,20 @@ modules:
     force_mount_all: True
 ```
 
-> [!WARNING]
+> \[!WARNING]
 >
 > `force_mount_all: True` force mounts all channels as read/write.
 > This is convenient for debugging, but might not be ideal in production.
 
 [API](API) endpoints can also be configured individually:
 
-- **mount_last** (`ChannelSelection`): channels to include in last routes
-- **mount_next** (`ChannelSelection`): channels to include in next routes
-- **mount_send** (`ChannelSelection`): channels to include in send routes
-- **mount_state** (`ChannelSelection`): channels to include in state routes
-- **mount_lookup** (`ChannelSelection`): channels to include in lookup routes
+*   **mount\_last** (`ChannelSelection`): channels to include in last routes
+*   **mount\_next** (`ChannelSelection`): channels to include in next routes
+*   **mount\_send** (`ChannelSelection`): channels to include in send routes
+*   **mount\_state** (`ChannelSelection`): channels to include in state routes
+*   **mount\_lookup** (`ChannelSelection`): channels to include in lookup routes
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 >
 > `send` is only available if a `GatewayModule` has called `add_send_channel` or `force_mount_all` is `True`.
 
@@ -233,7 +233,7 @@ modules:
 
 `MountWebSocketRoutes` enables the [Websocket API](API).
 
-> [!NOTE]
+> \[!NOTE]
 >
 > The REST API is launched when starting the `Gateway` instance with `rest=True`
 
@@ -247,8 +247,8 @@ modules:
 
 It has a few additional configuration options:
 
-- **readonly** (`bool=False`): disallow sending in data back to the `Gateway`
-- **ping_time_s** (`int=1`): configure the default websocket ping (keepalive) interval in seconds
+*   **readonly** (`bool=False`): disallow sending in data back to the `Gateway`
+*   **ping\_time\_s** (`int=1`): configure the default websocket ping (keepalive) interval in seconds
 
 ## PrintChannels
 

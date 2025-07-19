@@ -9,8 +9,8 @@ Many `csp` users often question the necessity of `csp-gateway`.
 Every `node` and `graph` can itself take a collection of ticking and non-ticking arguments.
 Let's say I want to create 2 version of the same graph:
 
-1. Read from kafka topic `abc`, perform calculation `1`, write to kafka topic `ghi`
-2. Read from kafka topic `abc`, perform calculation `2`, write to kafka topic `ghi`
+1.  Read from kafka topic `abc`, perform calculation `1`, write to kafka topic `ghi`
+2.  Read from kafka topic `abc`, perform calculation `2`, write to kafka topic `ghi`
 
 ```mermaid
 graph TB
@@ -44,7 +44,7 @@ def my_graph_2():
 Here, our `KafkaInput` node takes a static argument `topic`, while our `Calculation*` nodes take a ticking argument.
 
 `csp` code connects together nodes inside a `graph` in a point-to-point fashion.
-As we build more and more `csp` graphs, if we want to avoid code duplication, we end up writing some form of _graph builder_ logic.
+As we build more and more `csp` graphs, if we want to avoid code duplication, we end up writing some form of *graph builder* logic.
 
 ```python
 def my_graph_builder(input_topic: str, output_topic: str, calculation: Node)
@@ -72,8 +72,8 @@ In a normal `csp` graph, nodes and graphs are wired together "point-to-point".
 In other words, upstream nodes and graphs must be instantiated first, with subsequent instantions moving from source to sink in a downstream fashion.
 Furthermore, graphs must end up acyclic by default.
 
-- If you want to instantiate in a different order, as you may very well want to do if building something like the above section, you need to use [csp.DelayedEdge](https://github.com/Point72/csp/wiki/Feedback-and-Delayed-Edge).
-- If you want a cyclic graph, you must manually insert [csp.Feedback](https://github.com/Point72/csp/wiki/Feedback-and-Delayed-Edge).
+*   If you want to instantiate in a different order, as you may very well want to do if building something like the above section, you need to use [csp.DelayedEdge](https://github.com/Point72/csp/wiki/Feedback-and-Delayed-Edge).
+*   If you want a cyclic graph, you must manually insert [csp.Feedback](https://github.com/Point72/csp/wiki/Feedback-and-Delayed-Edge).
 
 Both of these two are a bit cumbersome, and do not gel well with the `csp-gateway` "Data Bus" oriented approach.
 Instead, `csp-gateway` automatically instantiates all channels in a `GatewayChannels` as `DelayedEdge`.

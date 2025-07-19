@@ -7,7 +7,8 @@
 
 <br />
 
-[![Build Status](https://github.com/Point72/csp-gateway/actions/workflows/build.yml/badge.svg)](https://github.com/Point72/csp-gateway/actions/workflows/build.yml)
+[![Build Status](https://github.com/Point72/csp-gateway/actions/workflows/build.yaml/badge.svg)](https://github.com/Point72/csp-gateway/actions/workflows/build.yaml)
+[![codecov](https://codecov.io/gh/point72/csp-gateway/branch/main/graph/badge.svg)](https://codecov.io/gh/point72/csp-gateway)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green)](https://github.com/Point72/csp-gateway/LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/csp-gateway.svg?style=flat)](https://pypi.python.org/pypi/csp-gateway)
 
@@ -16,10 +17,10 @@
 `csp-gateway` is a framework for building high-performance streaming applications.
 It is is composed of four major components:
 
-- Engine: [csp](https://github.com/point72/csp), a streaming, complex event processor core
-- API: [FastAPI](https://fastapi.tiangolo.com) REST/WebSocket API
-- UI: [Perspective](https://perspective.finos.org) and React based frontend with automatic table and chart visualizations
-- Configuration: [ccflow](https://github.com/point72/ccflow), a [Pydantic](https://docs.pydantic.dev/latest/)/[Hydra](https://hydra.cc) based extensible, composeable dependency injection and configuration framework
+*   Engine: [csp](https://github.com/point72/csp), a streaming, complex event processor core
+*   API: [FastAPI](https://fastapi.tiangolo.com) REST/WebSocket API
+*   UI: [Perspective](https://perspective.finos.org) and React based frontend with automatic table and chart visualizations
+*   Configuration: [ccflow](https://github.com/point72/ccflow), a [Pydantic](https://docs.pydantic.dev/latest/)/[Hydra](https://hydra.cc) based extensible, composeable dependency injection and configuration framework
 
 For a detailed overview, see our [Documentation](https://github.com/Point72/csp-gateway/wiki/Overview).
 

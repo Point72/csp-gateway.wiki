@@ -89,13 +89,13 @@ window.addEventListener("load", () => {
 Right now, the Javascript application exposes a small number of customizations, provided as `props` to the `App` React component.
 We may extend these more in the future.
 
-- `headerLogo`: React component to replace the top bar logo
-- `footerLogo`: React component to add a bottom bar logo (bottom left)
-- `processTables`: Custom function to preprocess Perspective tables, e.g. to configure default views
-  - `processTables(default_perspective_layout_json, table_list, perspective_workspace, theme)`
-- `overrideSettingsButtons`: Customize [settings buttons](UI#Settings) in the right-hand settings drawer
-- `extraSettingsButtons`: Add additional settings buttons in the right-hand settings drawer
-- `shutdown`: Customize the function invoked when calling the [_"Big Red Button"_](UI#Settings)
+*   `headerLogo`: React component to replace the top bar logo
+*   `footerLogo`: React component to add a bottom bar logo (bottom left)
+*   `processTables`: Custom function to preprocess Perspective tables, e.g. to configure default views
+    *   `processTables(default_perspective_layout_json, table_list, perspective_workspace, theme)`
+*   `overrideSettingsButtons`: Customize [settings buttons](UI#Settings) in the right-hand settings drawer
+*   `extraSettingsButtons`: Add additional settings buttons in the right-hand settings drawer
+*   `shutdown`: Customize the function invoked when calling the [*"Big Red Button"*](UI#Settings)
 
 ## Advanced Usage
 
@@ -143,8 +143,8 @@ requires: Optional[ChannelSelection] = []
 
 It is coercable from a python list, and has the following attributes:
 
-- **include** (`Optional[List[str]]`): A list of channel names to include in the selection.
-- **exclude** (`Set[str]`): A list of channel names to exclude from the selection.
+*   **include** (`Optional[List[str]]`): A list of channel names to include in the selection.
+*   **exclude** (`Set[str]`): A list of channel names to exclude from the selection.
 
 ### Module Disable
 
@@ -164,7 +164,7 @@ modules:
     force_mount_all: True
 ```
 
-> [!TIP]
+> \[!TIP]
 >
 > This attribute, like all others, can be overridden for config.
 > This makes it very convenient to write things like debug/instrumentation modules!

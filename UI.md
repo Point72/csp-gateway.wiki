@@ -1,6 +1,6 @@
 `csp-gateway` provides an automatically generated UI based on React and [Perspective](https://perspective.finos.org).
 
-> [!NOTE]
+> \[!NOTE]
 > To enable the UI, ensure you run your [`Gateway`](Overview#Gateway) with `ui=True` and include the `MountPerspectiveTables` module.
 
 ## Perspective
@@ -30,7 +30,7 @@ modules:
 
 The rightmost top bar button opens the settings drawer. Depending on your server configuration, this has one or more [Controls](MountControls).
 
-- _"Big Red Button"_: Shut down the backend `Gateway` server
-- Email: if your server settings have an email contact, this will generate a `mailto:` link
-- Logs: if your server includes the [`MountOutputsFolder`](MountOutputsFolder) module, this will link to an integrated log and configuration viewer
-- Graph View: if your server includes the [`MountChannelsGraph`](MountChannelsGraph) module, this will link to an integrated graph viewer
+*   *"Big Red Button"*: Shut down the backend `Gateway` server
+*   Email: if your server settings have an email contact, this will generate a `mailto:` link
+*   Logs: if your server includes the [`MountOutputsFolder`](MountOutputsFolder) module, this will link to an integrated log and configuration viewer
+*   Graph View: if your server includes the [`MountChannelsGraph`](MountChannelsGraph) module, this will link to an integrated graph viewer

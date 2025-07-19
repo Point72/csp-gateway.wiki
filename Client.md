@@ -1,32 +1,31 @@
 # Gateway Client Example
+
 Here is a notebook demonstrating the fundamentals of the `GatewayClient` object.
 
 This class is a convenience wrapper around the various `HTTP` requests used to interact with a running `GatewayServer` (with `REST` endpoints enabled). It relies on the [httpx](https://www.python-httpx.org/) and [aiohttp](https://docs.aiohttp.org/en/stable/index.html) libraries, and derives most of its functionality from the [openapi](https://www.openapis.org/) specification provided on the running `GatewayServer` (usually available at `/openapi.json`).
 
-
 ## Client Configuration
-A `GatewayClient` is configured via a `GatewayClientConfig`, a minimal [pydantic](https://docs.pydantic.dev/) model to specify details such as protocol (`http`/`https`), host, port, etc. By default, we should provide `host` and `port`. 
+
+A `GatewayClient` is configured via a `GatewayClientConfig`, a minimal [pydantic](https://docs.pydantic.dev/) model to specify details such as protocol (`http`/`https`), host, port, etc. By default, we should provide `host` and `port`.
 
 We can also specify in the config `return_raw_json`, which specifies whether we would like to return the raw json response, or a `ResponseWrapper` object for `REST` requests. The `ResponseWrapper` object can provide both the raw json message, as well as a pandas dataframe. The `ResponseWrapper` contains additional type information which will create column names and utilize the correct data type for the constructed pandas dataframe.
-
 
 ## Client Methods
 
 A client as a small number of general-purpose methods. In alphabetical order:
 
-- `controls`: managment controls for monitoring/configurating the running server
-- `last`: get the last ticked data value on a channel
-- `lookup`: lookup a piece of data by `id`
-- `next`: get the next ticked data value on a channel
-- `send`: send some data onto a channel
-- `state`: get the value of a given channel's state accumulator
-
+*   `controls`: managment controls for monitoring/configurating the running server
+*   `last`: get the last ticked data value on a channel
+*   `lookup`: lookup a piece of data by `id`
+*   `next`: get the next ticked data value on a channel
+*   `send`: send some data onto a channel
+*   `state`: get the value of a given channel's state accumulator
 
 Additionally, a client has some streaming methods available when websockets are configured:
 
-- `stream`: call a callback when a channel ticks
-- `subscribe`: subscribe to data on a channel
-- `unsubscribe`: unsubscribe to data on a channel
+*   `stream`: call a callback when a channel ticks
+*   `subscribe`: subscribe to data on a channel
+*   `unsubscribe`: unsubscribe to data on a channel
 
 Let's explore some of the functionality of the basic demo server. To start, we should run the demo server in another process (with the omnibus config):
 
@@ -37,29 +36,24 @@ csp-gateway-start --config-dir=csp_gateway/server/demo +config=omnibus
 By default, this will run the server on `localhost:8000`.
 
 ## Imports
-All the important objects are hoisted to the top level `csp_gateway`. Lets import and setup our client.
 
+All the important objects are hoisted to the top level `csp_gateway`. Lets import and setup our client.
 
 ```python
 from csp_gateway import GatewayClient, GatewayClientConfig
 ```
-
 
 ```python
 config = GatewayClientConfig(host="localhost", port=8000, return_raw_json=False)
 client = GatewayClient(config)
 ```
 
-The first time we use our client, it will take a little longer than usual as it tries to interrogate the running server's `openapi` specification for available methods. Once done, our request will go through, and subsequent requests will leverage this specification. Let's start with some simple status checks. If we're curious about available endpoints, we can navigate to [http://localhost:8000/redoc](http://localhost:8000/redoc) (or generally `http://<hostname>:<port>/redoc` if we're running on a different host)
-
+The first time we use our client, it will take a little longer than usual as it tries to interrogate the running server's `openapi` specification for available methods. Once done, our request will go through, and subsequent requests will leverage this specification. Let's start with some simple status checks. If we're curious about available endpoints, we can navigate to <http://localhost:8000/redoc> (or generally `http://<hostname>:<port>/redoc` if we're running on a different host)
 
 ```python
 # heartbeat check
 client.controls("heartbeat").as_json()
 ```
-
-
-
 
     [{'id': '7180742829515',
       'timestamp': '2025-03-14T06:00:12.399921',
@@ -68,30 +62,19 @@ client.controls("heartbeat").as_json()
       'data': {},
       'data_str': ''}]
 
-
-
-
 ```python
 # openapi spec
 from IPython.display import JSON
+
 JSON(client._openapi_spec)
 ```
 
-
-
-
     <IPython.core.display.JSON object>
-
-
-
 
 ```python
 # machine stats
 client.controls("stats").as_json()
 ```
-
-
-
 
     [{'id': '7180742829516',
       'timestamp': '2025-03-14T06:00:12.562785',
@@ -109,30 +92,19 @@ client.controls("stats").as_json()
        'user': 'nk12433'},
       'data_str': '{"cpu":0.0,"memory":63.7,"memory-total":36.28,"pid":1750281,"active_threads":4,"max_threads":"unlimited","now":"2025-03-14T06:00:12.564110","csp-now":"2025-03-14T06:00:12.563004","host":"devqtccrt06","user":"nk12433"}'}]
 
-
-
 ## Last, State, Lookup, Send
-Let's look at what channels we have available for `last`:
 
+Let's look at what channels we have available for `last`:
 
 ```python
 client.last().as_json()
 ```
 
-
-
-
     ['controls', 'basket', 'never_ticks', 'example', 'example_list', 'str_basket']
-
-
-
 
 ```python
 client.last("example").as_json()
 ```
-
-
-
 
     [{'id': '7182204802295',
       'timestamp': '2025-03-14T06:00:12.274734',
@@ -144,15 +116,9 @@ client.last("example").as_json()
       'dt': '2025-03-14T01:59:42.200557',
       'd': '2025-03-14'}]
 
-
-
-
 ```python
 client.last("basket").as_json()
 ```
-
-
-
 
     [{'id': '7182204802295',
       'timestamp': '2025-03-14T06:00:12.274734',
@@ -200,15 +166,9 @@ client.last("basket").as_json()
       'dt': '2025-03-14T01:59:42.200557',
       'd': '2025-03-14'}]
 
-
-
-
 ```python
 client.last("basket").as_pandas_df()
 ```
-
-
-
 
 <div>
 <table border="1" class="dataframe">
@@ -271,22 +231,13 @@ client.last("basket").as_pandas_df()
 </table>
 </div>
 
-
-
 State channels are used to perform state accumulation over a number of ticks. The example server doesn't do anything too interesting, but we can access these channels nevertheless.
-
 
 ```python
 client.state().as_json()
 ```
 
-
-
-
     ['example']
-
-
-
 
 ```python
 client.state("example").as_pandas_df().tail()
@@ -295,9 +246,6 @@ client.state("example").as_pandas_df().tail()
 # This is because `mapping` is a dict with different keys for eery row.
 # To accomodate all of them, the returned pandas dataframe has a column for any key present in the `mapping` attribute of any `ExampleData` Struct
 ```
-
-
-
 
 <div>
 <table border="1" class="dataframe">
@@ -453,10 +401,7 @@ client.state("example").as_pandas_df().tail()
 <p>5 rows × 39 columns</p>
 </div>
 
-
-
 We can lookup individual data points using `lookup`. This is a bit of a silly example when we're just looking at a single channel, but can be valuable when you have lots of interconnected channels.
-
 
 ```python
 # get the last tick, then lookup by id
@@ -464,9 +409,6 @@ last = client.last("example").as_json()[0]
 last_id = last["id"]
 client.lookup("example", last_id).as_json()
 ```
-
-
-
 
     [{'id': '7182204802295',
       'timestamp': '2025-03-14T06:00:12.274734',
@@ -478,26 +420,13 @@ client.lookup("example", last_id).as_json()
       'dt': '2025-03-14T01:59:42.200557',
       'd': '2025-03-14'}]
 
-
-
 Finally, we can send our own data into the API using `send`.
 
-
 ```python
-client.send(
-    "example",
-    {
-        "x": 12,
-        "y": "HEY!",
-        "internal_csp_struct": {"z": 13}
-    }
-)
+client.send("example", {"x": 12, "y": "HEY!", "internal_csp_struct": {"z": 13}})
 
 client.state("example").as_pandas_df().tail()
 ```
-
-
-
 
 <div>
 <table border="1" class="dataframe">
@@ -653,30 +582,21 @@ client.state("example").as_pandas_df().tail()
 <p>5 rows × 39 columns</p>
 </div>
 
-
-
 The REST API uses pydantic validation for `send` requests. Since `ExampleData` has a `__validators__` attribute defined, the pydantic version of the GatewayStruct has those functions ran for validation before propagating the sent value through the graph. `ExampleData` has validation performed that asserts the value of `x` is not negative. When we try to pass a negative value in, we get an error on the send, but the graph does not crash. The details of the error are provided in the response.
-
 
 ```python
 client.send("example", {"x": -12, "y": "HEY!"})
 ```
 
-
     ServerUnprocessableException: [{'type': 'list_type', 'loc': ['body', 'list[function-wrap[create_instance()]]'], 'msg': 'Input should be a valid list', 'input': {'x': -12, 'y': 'HEY!'}}, {'type': 'value_error', 'loc': ['body', 'function-wrap[create_instance()]', 'x'], 'msg': 'Value error, value must be non-negative.', 'input': -12, 'ctx': {'error': {}}}]
 
-
-
 ## Next
-The running `GatewayServer` is a synchronous system, and we're interacting it via asynchronous `REST` requests. However, we can still perform actions like "wait for the next tick". This can be dangerous and lead to race conditions, but it can still be useful in certain circumstances.
 
+The running `GatewayServer` is a synchronous system, and we're interacting it via asynchronous `REST` requests. However, we can still perform actions like "wait for the next tick". This can be dangerous and lead to race conditions, but it can still be useful in certain circumstances.
 
 ```python
 client.next("example").as_json()
 ```
-
-
-
 
     [{'id': '7182204802346',
       'timestamp': '2025-03-14T06:00:23.264154',
@@ -697,13 +617,11 @@ client.next("example").as_json()
       'dt': '2025-03-14T01:59:42.200557',
       'd': '2025-03-14'}]
 
-
-
 Note that this call will **block** until the next value ticks.
 
 ## Streaming
-If our webserver is configured with websockets, we can also stream data out of channels. A simple example that prints out channel data is provided.
 
+If our webserver is configured with websockets, we can also stream data out of channels. A simple example that prints out channel data is provided.
 
 ```python
 client.stream(channels=["example"], callback=print)
@@ -721,24 +639,20 @@ client.stream(channels=["example"], callback=print)
 
     KeyboardInterrupt
 
-
-
 ## Asynchronous client
+
 All of the above can also be used in an `async` fashion. Note that by default, the `GatewayClient` class is an alias for the `SyncGatewayClient` class. The only differences are:
 
-- all methods are `async` instead of synchronous
-- `stream` is an infinite generator, rather than callback-based (so takes no `callback` argument)
-
+*   all methods are `async` instead of synchronous
+*   `stream` is an infinite generator, rather than callback-based (so takes no `callback` argument)
 
 ```python
 from csp_gateway import AsyncGatewayClient
 ```
 
-
 ```python
-async_client= AsyncGatewayClient(config)
+async_client = AsyncGatewayClient(config)
 ```
-
 
 ```python
 # We can subscribe to multiple channels, including dict-baskets
@@ -746,7 +660,6 @@ async def print_all():
     async for datum in async_client.stream(channels=["example", "example_list", ("basket", "A")]):
         print(datum)
 ```
-
 
 ```python
 await print_all()
@@ -781,16 +694,12 @@ await print_all()
 
     CancelledError
 
-
-
-
 ```python
 # We can susbscribe to every tick from a dict basket by just subscribing to the full basket
 async def print_all_basket():
     async for datum in async_client.stream(channels=["str_basket"]):
         print(datum)
 ```
-
 
 ```python
 await print_all_basket()
@@ -812,5 +721,3 @@ await print_all_basket()
 
 
     CancelledError
-
-

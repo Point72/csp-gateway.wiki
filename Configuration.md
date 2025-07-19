@@ -53,9 +53,9 @@ port: 8000
 
 If you're unfamiliar with Hydra/OmegaConf syntax, there are only a few things you need to know.
 
-- `_target_` is the Python module path to a class
-- Sections can be references by path, e.g. `/modules/example_module` in the `gateway` section references the `ExampleModule` instance defined in the `modules` section above it
-- `${}` delineates [Interpolation](https://omegaconf.readthedocs.io/en/2.3_branch/grammar.html#interpolation-strings)
+*   `_target_` is the Python module path to a class
+*   Sections can be references by path, e.g. `/modules/example_module` in the `gateway` section references the `ExampleModule` instance defined in the `modules` section above it
+*   `${}` delineates [Interpolation](https://omegaconf.readthedocs.io/en/2.3_branch/grammar.html#interpolation-strings)
 
 Let's break down the key parts one by one.
 
@@ -83,7 +83,7 @@ Here we register 3 classes to be instantiated: `ExampleModule`, `MountPerspectiv
 We provide `Pydantic`-validated attributes for these classes, and we could have arbitrarily nested configuration.
 This provides our dependency injection so that we can configure any layer of any module directly.
 
-> [!TIP]
+> \[!TIP]
 >
 > Hydra allows for overriding any of these via CLI.
 > This is incredibly powerful, for any yaml configuration, we can extend/override any part from the command line!
@@ -104,9 +104,9 @@ gateway:
 
 Here we instantiate our `Gateway` instance, providing the arguments outlined in [Overview#Gateway](Overview#Gateway):
 
-- `GatewaySettings` values for `PORT` and `UI`, with `PORT` being interpolated by a global yaml value (`port:` at the left-most indentiation level)
-- The list of `GatewayModule` instances, here referencing the modules instantiated previously in the leftmost `module` block
-- The `GatewayChannels` instance
+*   `GatewaySettings` values for `PORT` and `UI`, with `PORT` being interpolated by a global yaml value (`port:` at the left-most indentiation level)
+*   The list of `GatewayModule` instances, here referencing the modules instantiated previously in the leftmost `module` block
+*   The `GatewayChannels` instance
 
 ```yaml
 hydra:
@@ -116,7 +116,7 @@ hydra:
 
 Here we override Hydra's default output location so that our log files are unique for each run.
 
-> [!TIP]
+> \[!TIP]
 >
 > Hydra will also output a fully elaborated configuration yaml, so we can arbitrarily compose our config files as well!
 > In the demo, we have a local (short) `demo.yaml` that overrides some values (e.g. `port`) from a provided full `demo.yaml`.
