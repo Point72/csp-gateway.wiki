@@ -946,6 +946,7 @@ modules:
 *   **mount\_last** (`ChannelSelection`): channels to include in last routes
 *   **mount\_next** (`ChannelSelection`): channels to include in next routes
 *   **mount\_send** (`ChannelSelection`): channels to include in send routes
+*   **mount\_stage** (`ChannelSelection`): channels to include in stage routes (automatically includes channels with `Stage()` annotation or `set_stage` call)
 *   **mount\_state** (`ChannelSelection`): channels to include in state routes
 *   **mount\_lookup** (`ChannelSelection`): channels to include in lookup routes
 
